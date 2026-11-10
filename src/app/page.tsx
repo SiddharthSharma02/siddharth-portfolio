@@ -5,7 +5,7 @@ import { IntroCount } from "@/components/IntroCount";
 import { HeroVideo } from "@/components/HeroVideo";
 import { ArrowDown, ArrowUpRight, GitHub, Instagram, LinkedIn, Mail, Phone, WhatsApp, XLogo } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteHeader } from "@/components/SiteHeader";
 import { WorkIndex } from "@/components/WorkIndex";
 
 
@@ -33,26 +33,7 @@ export default function Home() {
       <Reveal />
       <Cursor />
 
-      <header className="site-header">
-        <a href="#top" className="monogram" aria-label="Siddharth Sharma, back to top">
-          SS
-        </a>
-        <div className="header-handle">
-          <a href={site.links.instagram} target="_blank" rel="noreferrer" aria-label="Instagram @siduism">
-            <Instagram className="icon" />
-          </a>
-          <a href={site.links.x} target="_blank" rel="noreferrer" aria-label="X @siduism">
-            <XLogo className="icon" />
-          </a>
-          <span className="handle-text">{site.social}</span>
-        </div>
-        <div className="header-end">
-          <a href="#contact" className="contact-pill">
-            Contact me
-          </a>
-          <ThemeToggle />
-        </div>
-      </header>
+      <SiteHeader />
 
       <a href={`mailto:${site.email}`} className="side-email">
         {site.email}

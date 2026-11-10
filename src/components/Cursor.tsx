@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 // "difference" blend like the reference site, so whatever sits under it is
 // inverted. The fill is picked per ground so the circle itself reads as the
 // opposite brand colour: orange over ink, ink over orange, cream or pista.
-type Ground = "ink" | "orange" | "cream" | "pista";
+type Ground = "ink" | "orange" | "cream" | "pista" | "pink";
 
 // fill = |target - ground| solved for the brand colour we want to see.
 const FILL: Record<Ground, string> = {
@@ -14,6 +14,7 @@ const FILL: Record<Ground, string> = {
   orange: "#c7510b", // shows as kadak on jalebi
   cream: "#d4dad1", // shows as kadak on chai
   pista: "#629b6e", // shows as kadak on pista
+  pink: "#c773a0", // shows as kadak on mithai
 };
 
 function groundUnder(el: Element | null): Ground {
@@ -24,6 +25,7 @@ function groundUnder(el: Element | null): Ground {
       const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
       if (a > 0.5) {
         if (r > 200 && g > 80 && g < 170 && b < 120) return "orange";
+        if (r > 200 && g < 200 && b > 140) return "pink";
         if (g > r && g > 150 && b < 160) return "pista";
         return 0.2126 * r + 0.7152 * g + 0.0722 * b < 90 ? "ink" : "cream";
       }
@@ -54,7 +56,7 @@ export function Cursor() {
       const node = el.current;
       if (!node) return;
       node.style.setProperty("--fill", FILL[groundUnder(under)]);
-      const big = !!under?.closest(".hero-name, .contact-title");
+      const big = !!under?.closest(".hero-name, .contact-title, .refs-title");
       node.toggleAttribute("data-big", big);
       node.toggleAttribute("data-hot", !big && !!under?.closest("a, button, .work-row, .product, .mochi-pose"));
     };

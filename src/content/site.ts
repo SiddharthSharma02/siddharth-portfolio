@@ -212,3 +212,77 @@ export const mochi = [
   { src: "/mochi/coffee.png", w: 640, h: 626, label: "Refuels", alt: "Mochi at a table raising a cup of coffee" },
 ];
 
+// The References page. Each shelf gets one brand colour.
+export type Shelf = {
+  title: string;
+  note: string;
+  tone: "jalebi" | "kadak" | "pista" | "chai" | "mithai";
+  links: { name: string; href: string }[];
+};
+
+export const references: Shelf[] = [
+  {
+    title: "Motion",
+    note: "For making things move well",
+    tone: "jalebi",
+    links: [
+      { name: "LottieFiles", href: "https://lottiefiles.com" },
+      { name: "Transitions", href: "https://transitions.dev" },
+      { name: "60fps", href: "https://60fps.design" },
+      { name: "Kinetics", href: "https://kinetics.colorion.co" },
+      { name: "Motion Primitives", href: "https://motion-primitives.com" },
+    ],
+  },
+  {
+    title: "Brand",
+    note: "How good brands hold together",
+    tone: "kadak",
+    links: [
+      { name: "Brand Guidelines", href: "https://brandguidelines.net" },
+      { name: "Deck Gallery", href: "https://deck.gallery" },
+      { name: "Logo System", href: "https://logosystem.co" },
+      { name: "Visual Journal", href: "https://visualjournal.it" },
+      { name: "Rebrand Gallery", href: "https://rebrand.gallery" },
+    ],
+  },
+  {
+    title: "Fonts + Icons",
+    note: "Type to pick, faces to name",
+    tone: "pista",
+    links: [
+      { name: "Typewolf", href: "https://www.typewolf.com" },
+      { name: "Fonts In Use", href: "https://fontsinuse.com" },
+      { name: "WhatTheFont", href: "https://www.myfonts.com/pages/whatthefont" },
+      { name: "Fontshare", href: "https://www.fontshare.com" },
+      { name: "Flaticon", href: "https://www.flaticon.com" },
+      { name: "Icons8", href: "https://icons8.com" },
+    ],
+  },
+  {
+    title: "Inspiration",
+    note: "Galleries, one pattern at a time",
+    tone: "chai",
+    links: [
+      { name: "Navbar Gallery", href: "https://navbar.gallery" },
+      { name: "Footer Design", href: "https://footer.design" },
+      { name: "CTA Gallery", href: "https://cta.gallery" },
+      { name: "404s Design", href: "https://404s.design" },
+      { name: "Unsection", href: "https://unsection.com" },
+      { name: "Bento Grids", href: "https://bentogrids.com" },
+      { name: "Savee", href: "https://savee.com" },
+      { name: "Mobbin", href: "https://mobbin.com" },
+      { name: "Refero", href: "https://refero.design" },
+      // The original post link was cut off; this points at the author for now.
+      { name: "Gallery list via @iamtanzil_", href: "https://x.com/iamtanzil_" },
+    ],
+  },
+  {
+    title: "Rules",
+    note: "Two books worth rereading",
+    tone: "mithai",
+    links: [
+      { name: "Don't Make Me Think, Steve Krug", href: "https://sensible.com/dont-make-me-think/" },
+      { name: "ASD-STE100 Simplified Technical English", href: "https://www.asd-ste100.org" },
+    ],
+  },
+];
